@@ -1013,7 +1013,7 @@ class SBCSBot(TeamsActivityHandler):
 
                 if STRICT_TARGET_FROM_START:
                     if not (pend and (time.time() - float(pend.get("ts", 0)) < PENDING_TTL_SEC)):
-                        await _safe_send(turn_context, "Pilih target bahasa dulu (klik **Start**), lalu kirim file.")
+                        await _safe_send(turn_context, "Please choose the target language first (click Start), then upload the file")
                         last = (await self._get_user_prefs(turn_context)).get("last_target","en")
                         await _safe_send(turn_context, MessageFactory.attachment(translate_form_card(last)))
                         return
@@ -1111,7 +1111,7 @@ class SBCSBot(TeamsActivityHandler):
 
         if not (pl and (time.time() - float(pl.get("ts", 0)) < PENDING_TTL_SEC)):
             await self._save_mem(step.context, mem)
-            await _safe_send(step.context, "Target language belum dikunci. Klik **Start** dan pilih target, lalu kirim file.")
+            await _safe_send(step.context, "No target language is set yet. Click **Start**, select the target language, then upload the file.")
             last = (await self._get_user_prefs(step.context)).get("last_target","en")
             await _safe_send(step.context, MessageFactory.attachment(translate_form_card(last)))
             return await step.end_dialog()
@@ -1121,7 +1121,7 @@ class SBCSBot(TeamsActivityHandler):
 
         if not _is_valid_lang(src): src = "auto"
         if not _is_valid_lang(tgt):
-            await _safe_send(step.context, "Target language tidak valid. Pilih lagi ya.")
+            await _safe_send(step.context, "Invalid target language.")
             last = (await self._get_user_prefs(step.context)).get("last_target","en")
             await _safe_send(step.context, MessageFactory.attachment(translate_form_card(last)))
             return await step.end_dialog()
@@ -1252,7 +1252,7 @@ class SBCSBot(TeamsActivityHandler):
         src = step.values.get("src", "auto")
         tgt = step.values.get("tgt", None)
         if not _is_valid_lang(tgt or ""):
-            await _safe_send(step.context, "Target language belum dipilih. Klik **Start** dulu.")
+            await _safe_send(step.context, "No target language selected. Please click **Start** to begin.")
             last = (await self._get_user_prefs(step.context)).get("last_target", "en")
             await _safe_send(step.context, MessageFactory.attachment(translate_form_card(last)))
             return await step.end_dialog()
